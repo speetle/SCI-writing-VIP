@@ -47,8 +47,8 @@
 
 | 节奏 | 内容 | 频率 | 推送 |
 |---|---|---|---|
-| **日课** | 七阶段：取材 → 归档 → 语言范式提取 → 选材 → 仿写初稿 → 句级差异诊断 → 两轮修订 → 沉淀 | 每日（≥74 篇文献） | **静默**：只落盘，不推送日报 |
-| **周课** | 三件套：领域前沿研究快报（Word）＋ IMRAD 架构扫面（50 篇）+ 全文深拆（≤2 篇）＋ 写作框架模板升版 | 每周 1 次 | **《本周热点》**（一页四块） |
+| **日课** | 七阶段＋①-b/①-c：≥74 篇实读归档；≥3 篇全文逐部拆 Title / Abstract / Keywords / Introduction / Results / Discussion / Figure legends；按唯一总纲仿写、诊断、两轮修订、评分并合并总纲 | 每日（≥74 篇文献） | **静默**：只落盘，不推送日报 |
+| **周课** | **首篇固定 CNS 正刊原创研究全文主拆**＋领域前沿研究快报（Word）＋ IMRAD 架构扫面（50 篇）与深拆＋写作框架模板升版 | 每周 1 次 | **《本周热点》**（一页四块） |
 
 **《本周热点》是使用者每周收到的唯一一条消息**，四块内容：① 本周热点 ② 本周练了什么 ③ 新进四库 ④ 短板与下周专项。它单独成页，**不并入 Word 报告**。
 
@@ -86,8 +86,8 @@ AI 写作最常见的毛病不是“不地道”，是**太过保守**——数�
 | 能力 | 什么时候用 | 做什么 | 协议 |
 |---|---|---|---|
 | **C1 论文框架拆解** | 每日读文献 | 逐篇拆**研究框架（F1–F7）/ 叙事逻辑（F8：N1–N4 排法）/ 论证闭环（F9：缺口→设计→结果→讨论回指）**：作者如何构思、如何让逻辑自洽、用什么方法讲清了什么问题。三问均须给位置（摘要原句、图号）。当日 ≥74 张 **9 字段**快速卡 ＋ ≥3 张展开卡（含“叙事替选”），按 P1–P8 八种论证原型归档，并统计三类闭环断链 | `references/framework-dissection-protocol.md` |
-| **C2 分部写法拆解** | 写稿、改稿、拆他人文章 | 摘要 / 引言 / 方法 / 结果 / 讨论 / 结论 / figure legend / table / cover letter 各部位的结构、行文逻辑、写法套路、图表布局与自检；引言按漏斗四步法；与每日操练逐项对比连接词、句长比例、信息密度、啰嗦废话、结论强度和图文关系；归纳真人写 SCI 方法 | `references/section-playbooks.md` + `references/architecture-writing-system.md` |
-| **C3 顶刊叙事与论证标准** | 选题评估、大纲、Discussion 重写、投稿前 | 三把尺子打分（**现实痛点 / 理论进展 / 关键机制**，6 分制）＋ **故事质量四问**（透彻 / 可信 / 有启发性 / 为什么值得解决，四问全过才算顶刊级）；多篇对比扫描判“已解决透彻 / 仍存空白 / 结论矛盾”（矛盾处须给可检验的区分假设）；**Gap Ledger** 保证引言→方法→结果→讨论闭环；**Figure Ledger** 逐图六问：支撑哪句 / 为何此图型 / 为何在此位置 / 证明什么 / 不能证明什么 / 与前后图关系 | `references/narrative-argument-standard.md` |
+| **C2 分部写法拆解** | 每日全文深拆、写稿、改稿 | **Title → Abstract → Introduction 优先**，再拆 Methods / Results / Discussion / Figure legends；摘要与引言逐句功能，讨论按功能部分关联本文结果与既往研究，标题/结果/图注核结果导向；每部回答写了什么、用了什么数据、支持什么结论、保守/如实/过激；逐图列 panel、组合理由与共同科学问题 | `references/section-playbooks.md` + `references/architecture-writing-system.md` |
+| **C3 顶刊叙事与论证标准** | **每周 CNS 首篇**、选题评估、投稿前 | 首篇必须是 Cell/Nature/Science 正刊原创研究且实取全文和图；三把尺子＋故事质量四问；Gap/Figure/Claim Ledger 核闭环、panel 组合、图注回应和证据边界 | `references/narrative-argument-standard.md` + `references/templates/CNS首篇深拆模板.md` |
 | **C4 AI 痕迹三步** | 每次修订、每份真实稿件 | ①删漂亮话后剩 ≤2 句有效信息的段落，按**具体结果＋依据＋个人判断**重写；②核心变量/方法/指标**从头到尾叫法一致**，纠正同义替换导致的研究对象偏移；③**逐条读原文**核文献真实存在且确实支撑，并校准结论放大或过保守 | `references/ai-trace-remediation.md` |
 | **C5 证据校准与主线写作** | 日课、周课、写稿改稿、投稿前 | 将阅读深度 L0–L2 与具体主张的证据包 E0–E4 分开；按描述、关联、预测、必要性、充分性、机制、疗效、安全性等主张类型审查最低证据；用对象、比较、终点、时间四把范围锁限制外推；区分事实 F、推断 I、猜测 H；以 Q/G/A/F/C 主线和逐段五问删除离题冗余；真实边界随主张写一次，通用免责删除，合规声明保留 | `references/evidence-calibration-protocol.md` + `references/templates/证据校准与主线审查模板.md` |
 
@@ -121,12 +121,20 @@ python3 scripts/claim_audit.py     --manuscript 稿.md --out 证据校准机检.
 
 ### 论文架构与各部分写法（与每日操练并列）
 
-`references/architecture-writing-system.md` 与 `references/templates/架构写法拆解模板.md` 是新增的并列训练模块：逐篇覆盖 Abstract、Introduction、Methods、Results、Discussion、Conclusion、Figure legend、Table；拆解整篇闭环、图表排版布局，并将真人论文与每日训练稿按连接词、章内句长比例、啰嗦废话、结论强度、图文关系逐项对照。每日执行全篇架构卡 ≥74 篇、≥3 篇各部分写法卡、≥1 段 A/B 对照；摘要级不推断全文方法与图表布局。
+`references/architecture-writing-system.md` 与 `references/templates/架构写法拆解模板.md` 是每日并列训练模块。≥74 篇按实际阅读深度填全篇卡；≥3 篇必须实取全文，优先拆 **Title / Abstract / Introduction**，再完成 Keywords、Methods、Results、Discussion、Conclusion、Table 与全部主图/图注。标题、结果和图注标“结果导向/混合/主题或方法导向”；每部用 C5 判保守、如实或过激，摘要级不推断全文。
 
 - **量化去 AI 味**：把“有点 AI 感”变成可测量的指标 —— 连接词密度、强化词/限制语比、句长分布与标准差、短句占比、AI 模板短语命中数。并提供**章内基线**（引言 24.2 词/短句 16.7%、讨论 23.9/16.5%、方法与结果 21.0/33.4%），按章节对齐而非用单一平均值。
 - **结构规则来自统计**：IMRAD 规则不是泛泛而谈，而是从全文实测得出（如 Methods 子标题 99% 为名词短语、Results 子标题在 IF>3 期刊约半数写成论断句、91% 的论文把局限写在 Discussion 正文且平均 9.7 句）。
 - **红线可执行**：禁止编造数据与文献；未实测数值必须写 `[TO BE MEASURED]`；IF 抓不到一律 `PENDING` 不估算；官方 JIF 与代理指标严禁混称；交付前强制占位符扫描。
 - **真实踩坑记录**：内置若干会导致数据静默错位的陷阱及其修复（PubMed `ArticleIdList` 递归命中参考文献导致 DOI/PMCID 错位；期刊指标站搜索兜底返回静态列表污染整表；**刊名白名单里的期刊因 IF 表缺条目而整批静默消失**；**占比类指标用错判定口径会指向反向决策**；长任务崩溃点恰好落在 meta 出口）。
+
+### 唯一每日总纲与评分闭环（v2.11 新增）
+
+- 唯一累积文件：`06_进化复盘/每日训练写作总纲.md`。每日沉淀保留原文件，当天新增规则、反例、评分与下次约束同时合并进总纲。
+- 下次仿写前必须读总纲，稿首写版本/日期与执行规则 ID；rev0、rev2 都按 `总纲写作评分表.md` 评分。
+- 100 分权重：Title 10 / Abstract 15 / Introduction 20 / Results 10 / Discussion 15 / Figure-Legend 10 / 证据校准 15 / 主线简洁 5。标题、摘要、引言合计 45%，优先诊断。
+- 保留原 10 维分作历史环比；单部位训练按有效权重折算。虚构数据/PMID、结论越证据、未声明阅读深度或未按总纲起草均为硬失败。
+- 协议：`references/writing-master-protocol.md`；模板：`references/templates/每日训练写作总纲.md`、`references/templates/总纲写作评分表.md`。
 
 ## 安装
 
@@ -156,6 +164,7 @@ cp -r SCI-writing-VIP ~/.workbuddy/skills/
 │   ├── language-extraction-protocol.md
 │   ├── harvest-protocol.md
 │   ├── deep-dissection-protocol.md
+│   ├── writing-master-protocol.md
 │   ├── reading-depth.md
 │   ├── anti-ai-checklist.md
 │   ├── writing-craft-taxonomy.md
@@ -179,7 +188,8 @@ python3 -m venv ~/.sci-vip-venv
 | “跑今天的文献训练” | 日课七阶段全流程（静默执行，只落盘） |
 | “本周热点是什么” | 周课最先产出《本周热点》一页四块 |
 | “跑本周前沿快报” | 检索层建周池 → 周课 ⑧ 出 Word 报告（热点固定近 2 年） |
-| “拆解这批论文的 IMRAD 架构” | 周课 ⑨ 50 篇扫面 + 2 篇全文深拆（**优先从顶刊 reserve 池取**） |
+| “拆解这批论文的 IMRAD 架构” | 周课 ⑨：**CNS 正刊首篇全文主拆** + 50 篇扫面 + 2 篇深拆 |
+| “按总纲跑今天的写作训练” | 读唯一总纲 → 稿首规则回执 → 仿写 → rev0/rev2 总纲评分 → 合并当日总结 |
 | “从顶刊池重新建一次 reserve 池” | `harvest_toppool.py --start 2016/01/01 --end 2026/09/30 --per-year 45` |
 | “帮我看这篇稿子有没有 AI 味” | 复用模式：加载历史积累 + C5 证据与主线审查 + 双样本量化对照 + 三列改写建议 |
 | “结论是不是太保守或太绝对，废话和免责声明太多” | C5：Claim Ledger + E0–E4 + 四把范围锁 + F/I/H + 主线五问删除测试 |
