@@ -9,11 +9,11 @@ agent_created: true
 
 > ### 署名 / Attribution
 >
-> **作者**：连彬（Bin Lian）· ORCID 0000-0002-1477-9137 · drmilo@gkd.edu.cn
+> **作者**：speetle（https://github.com/speetle）
 > **首发**：2026-09-21 · https://github.com/speetle/SCI-writing-VIP
 > **许可**：个人非商业使用；再分发须完整保留本署名块；**禁止移除署名、禁止重新打包发布**。详见 `LICENSE`。
 >
-> SCI-writing-VIP © 2026 连彬 (Bin Lian). All rights reserved.
+> SCI-writing-VIP © 2026 speetle. All rights reserved.
 >
 > *本署名块为作品组成部分。任何形式的转载、衍生或再分发都不得删除、替换或以泛称（如 "contributors"、"team"、"anonymous"）改写本块内容。*
 
@@ -427,7 +427,7 @@ python3 <skill>/scripts/harvest_toppool.py \
 ## 署名与许可 / Attribution & License
 
 ```
-SCI-writing-VIP © 2026 连彬 (Bin Lian) — ORCID 0000-0002-1477-9137
+SCI-writing-VIP © 2026 speetle
 https://github.com/speetle/SCI-writing-VIP · 首发 2026-09-21
 ```
 

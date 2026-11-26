@@ -2,6 +2,14 @@
 
 遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [2.11.1] — 2026-11-26
+
+### 公开页面隐私清理
+
+- `README.md`、`SKILL.md`、`LICENSE` 的署名块改为 GitHub 账号 `speetle`，移除真实姓名、ORCID、单位地址与联系邮箱。
+- `scripts/ref_verify.py` 移除 UA 与 Crossref 请求中的个人邮箱（`mailto` 参数），保留功能不变；NCBI/Crossref 公共池仍可正常访问。
+- 许可条款、署名保留要求与禁止重新打包的约束一律不变，仅署名主体表述改变。
+
 ## [2.11.0] — 2026-11-21
 
 ### 周课：CNS 正刊首篇强制全文主拆

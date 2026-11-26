@@ -26,7 +26,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
-UA = "SCI-writing-VIP-ref-verify/1.0 (mailto:drmilo@gkd.edu.cn)"
+UA = "SCI-writing-VIP-ref-verify/1.0"
 
 PMID_RE = re.compile(r"PMID[:\s]*([0-9]{6,9})", re.I)
 DOI_RE = re.compile(r"\b(10\.\d{4,9}/[^\s\)\]\}>;,、，。；\"]+)")
@@ -101,7 +101,7 @@ def efetch_abstracts(pmids):
 
 def crossref_title(doi):
     try:
-        url = "https://api.crossref.org/works/" + urllib.parse.quote(doi, safe="") + "?mailto=drmilo@gkd.edu.cn"
+        url = "https://api.crossref.org/works/" + urllib.parse.quote(doi, safe="")
         raw = http_get(url, tries=1, timeout=20)
         d = json.loads(raw.decode("utf-8", "replace"))["message"]
         return (d.get("title") or [""])[0]

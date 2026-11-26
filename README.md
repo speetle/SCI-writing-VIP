@@ -1,10 +1,10 @@
 # SCI-writing-VIP
 
-> **作者**：连彬（Bin Lian）· ORCID 0000-0002-1477-9137 · drmilo@gkd.edu.cn
+> **作者**：speetle（https://github.com/speetle）
 > **首发**：2026-09-21 · **源仓库**：https://github.com/speetle/SCI-writing-VIP
 > **许可**：个人非商业使用；转载须完整保留本署名；**禁止移除署名、禁止重新打包发布**（见 `LICENSE`）。
 >
-> © 2026 连彬 (Bin Lian). All rights reserved.
+> © 2026 speetle. All rights reserved.
 
 > ⚠️ **历史版本与许可变更 / Version & licence notice**
 >
