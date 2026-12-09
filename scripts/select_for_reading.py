@@ -7,10 +7,10 @@ select_for_reading.py — 按阅读深度分层抽样，生成 L1/L2 阅读清�
 否则会系统性地偏向自己熟悉的主题（确认偏误），也会让“热点”判断失真。
 
 用法
-  # L1 速读清单（60–120 篇）：按 IF 区间分层配额 + 纯生信优先
+  # L1 速读清单（60–120 篇）：按 IF 区间分层配额 + 综述优先、纯生信次之
   python3 select_for_reading.py --csv papers_master.csv --level L1 --n 80
 
-  # L2 深读清单（10–20 篇）：仅取 [OA] + 高 IF + 纯生信，供技法解构
+  # L2 深读清单（10–20 篇）：仅取 [OA] + 高 IF；综述置顶、纯生信次之，供技法解构
   python3 select_for_reading.py --csv papers_master.csv --level L2 --n 15
 
   # 极简模式：只输出 PMID 列表（便于喂给 pubmed-search / 精读技能）
@@ -51,22 +51,52 @@ def bin_quota(n, level):
 
 
 def pick(rows, level, n):
-    """同区间内：纯生信 → 含算法信号 → score 降序。"""
+    """同区间内排序（2026-12-09 v2.12.0 改）：
+    综述 → 纯生信 → 含算法信号 → score 降序，**综述受配额上限约束**。
+
+    变更原因：实测 8 周 4180 篇，Review 占 16.0%，其中 87% 落在
+    「计算/未见数据来源」（排序仅 +1 分），在 L2 深读清单中永远排不到。
+    v2.11.1 的排序键把「非纯生信」全部压后，等于同时压掉了综述与湿实验。
+
+    为什么必须加配额上限：仅把综述置顶会失控——W50 池实跑 L1 80 篇
+    选出了 44 篇综述（55%），L2 15 篇选出 10 篇（67%），直接挤掉生信与湿实验，
+    违背「生信总量不减」的裁定。故综述改为**配额内优先**而非无条件置顶。
+
+    配额（L1/L2）：综述 ≤18% / ≤40%；其余仍按 纯生信 → 算法信号 → score。
+    """
     q = bin_quota(n, level)
-    out = []
+    rev_cap = max(1, int(round(n * (0.40 if level == "L2" else 0.18))))
+    out, n_rev = [], 0
+
+    def sort_key(r):
+        return (r.get("mode") != "综述", r.get("mode") != "纯生信",
+                r.get("has_algo") != "Y", -float(r.get("score") or 0))
+
     for b in BIN_ORDER:
         pool = [r for r in rows if r.get("if_bin") == b]
         if level == "L2":
             pool = [r for r in pool if r.get("oa") == "OA"]
-        pool.sort(key=lambda r: (r.get("mode") != "纯生信", r.get("has_algo") != "Y",
-                                 -float(r.get("score") or 0)))
-        out += pool[:q.get(b, 0)]
+        pool.sort(key=sort_key)
+        for r in pool[: q.get(b, 0)]:
+            if r.get("mode") == "综述":
+                if n_rev >= rev_cap:
+                    continue          # 超配额：跳过综述，改取同区间下一顺位
+                n_rev += 1
+            out.append(r)
+
     # 配额未填满时用全局高分补齐（仍保持分层均衡）
     if len(out) < n:
         have = {r["pmid"] for r in out}
         rest = sorted([r for r in rows if r["pmid"] not in have],
                       key=lambda r: -float(r.get("score") or 0))
-        out += rest[: n - len(out)]
+        for r in rest:
+            if len(out) >= n:
+                break
+            if r.get("mode") == "综述":
+                if n_rev >= rev_cap:
+                    continue
+                n_rev += 1
+            out.append(r)
     return out[:n]
 
 

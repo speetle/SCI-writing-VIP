@@ -173,8 +173,13 @@ def abstract_labels(ab):
 
 def sample(rows, n, seed, prefer_pmc=False):
     rnd = random.Random(seed)                                 # noqa: F841
+    # 2026-12-09（v2.12.0）：由「纯生信 + 干湿结合」双配额改为「四模式配额」。
+    # 原因：v2.11.1 只给纯生信/干湿结合配额，综述与湿实验永远靠随机补齐；
+    # 实测综述占池 16.0% 却零配额 → 架构扫面样本里综述近乎为零。
+    review = [r for r in rows if r["mode"] == "综述"]
     pure = [r for r in rows if r["mode"] == "纯生信"]
     drywet = [r for r in rows if r["mode"] == "干湿结合"]
+    wet = [r for r in rows if r["mode"] == "湿实验为主"]
     picked, seen = [], set()
 
     def take(pool, k, why):
@@ -192,8 +197,10 @@ def sample(rows, n, seed, prefer_pmc=False):
                 picked.append(dict(r, _why=why))
                 got += 1
 
-    take(pure, 10, "纯生信配额")
-    take(drywet, 10, "干湿结合配额")
+    take(review, 4, "综述配额")
+    take(pure, 6, "纯生信配额")
+    take(drywet, 5, "干湿结合配额")
+    take(wet, 5, "湿实验配额")
 
     by_bin = defaultdict(list)
     for r in rows:
@@ -250,8 +257,10 @@ def main():
         print("[scan] 已启用 --prefer-pmc：样本向 PMC 收录期刊倾斜，"
               "跨周比较前须声明口径（不得与默认抽样基线直接比较）", file=sys.stderr)
     print(f"[scan] 抽中 {len(picked)} 篇 "
-          f"(纯生信 {sum(1 for x in picked if x['mode']=='纯生信')}, "
-          f"干湿结合 {sum(1 for x in picked if x['mode']=='干湿结合')})", file=sys.stderr)
+          f"(综述 {sum(1 for x in picked if x['mode']=='综述')}, "
+          f"纯生信 {sum(1 for x in picked if x['mode']=='纯生信')}, "
+          f"干湿结合 {sum(1 for x in picked if x['mode']=='干湿结合')}, "
+          f"湿实验 {sum(1 for x in picked if x['mode']=='湿实验为主')})", file=sys.stderr)
 
     cache = a.cache_dir or os.path.join(os.path.dirname(os.path.abspath(a.out)), "_pmc_cache")
     os.makedirs(cache, exist_ok=True)

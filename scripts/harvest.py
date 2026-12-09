@@ -372,7 +372,7 @@ def score_row(r):
     # 新权重：干湿结合最高（真实写作里既有数据又有结论，最利于学表述），
     # 纯生信与湿实验为主同档（先生本人做生信，但训练不该只剩一类）。
     # 四类占比须在 meta 的 mode_distribution 中如实上报，发现失衡即告警。
-    s += {"纯生信": 3, "干湿结合": 4, "湿实验为主": 3, "计算/未见数据来源": 1}.get(r["mode"], 0)
+    s += {"纯生信": 3, "干湿结合": 4, "湿实验为主": 3, "计算/未见数据来源": 1, "综述": 5}.get(r["mode"], 0)
     s += 2 if r["has_algo"] else 0
     s += min(len(r["abstract"]) // 400, 3)
     s += {"<1": 0, "1-3": 2, "3-5": 4, "5-10": 6, ">10": 8}.get(r["if_bin"], 1)
@@ -449,6 +449,14 @@ def main():
             continue
         text = (s.get("title", "") + " " + d["abstract"] + " " + " ".join(d["mesh"]))
         tags, cancers, has_pub, has_wet, has_algo, mode = tag_it(text)
+        # 2026-12-09 新增（v2.12.0）：综述单列一轨。
+        # 实测（8 周 4180 篇）：Review 占 16.0%（669 篇），其中 581 篇（87%）
+        # 被 tag_it 判为「计算/未见数据来源」，而该 mode 排序仅 +1 分，
+        # 导致综述在 top520 中被系统性压到最末 → 训练端综述精读为零。
+        # 处置：pubtypes 命中 Review 即覆写 mode 为「综述」，参与独立配额。
+        # 注意：EXCLUDE_PT 仍不含 Review（已确认正确），此处只改 mode 不改筛选。
+        if "Review" in pts:
+            mode = "综述"
         if not tags:
             # 2026-10-01 改名：原文案“无生信/组学信号”**与事实不符**——
             # TAGS 词典早已覆盖心血管/神经/中药/纳米/疫苗等非生信领域，
